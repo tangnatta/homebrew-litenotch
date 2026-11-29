@@ -26,13 +26,13 @@ Install one channel only: both are the same app.
 Install:
 
 ```sh
-brew install --cask tangnatta/litenotch/litenotch
+brew install --cask tangnatta/litenotch/litenotch && open -a LiteNotch
 ```
 
 Update:
 
 ```sh
-brew update && brew upgrade --cask litenotch
+brew update && brew upgrade --cask litenotch && open -a LiteNotch
 ```
 
 Uninstall (add `--zap` to also delete settings and history):
@@ -46,13 +46,13 @@ brew uninstall --cask litenotch
 Install:
 
 ```sh
-brew install --cask tangnatta/litenotch/litenotch@beta
+brew install --cask tangnatta/litenotch/litenotch@beta && open -a LiteNotch
 ```
 
 Update:
 
 ```sh
-brew update && brew upgrade --cask litenotch@beta
+brew update && brew upgrade --cask litenotch@beta && open -a LiteNotch
 ```
 
 Uninstall (add `--zap` to also delete settings and history):
@@ -68,16 +68,17 @@ then install the other; your settings are kept.
 
 ```sh
 # stable → beta
-brew uninstall --cask litenotch && brew install --cask tangnatta/litenotch/litenotch@beta
+brew uninstall --cask litenotch && brew install --cask tangnatta/litenotch/litenotch@beta && open -a LiteNotch
 
 # beta → stable
-brew uninstall --cask litenotch@beta && brew install --cask tangnatta/litenotch/litenotch
+brew uninstall --cask litenotch@beta && brew install --cask tangnatta/litenotch/litenotch && open -a LiteNotch
 ```
 
 ## What the cask does
 
-- Opens LiteNotch after installing or updating. If that fails, the install
-  still succeeds; open it from **Applications**.
+- Does not open LiteNotch: Homebrew can't start apps from a cask. An
+  upgrade quits it, so the update commands above end with
+  `open -a LiteNotch`.
 - Removes macOS's "downloaded from the internet" flag, because the app isn't
   notarized by Apple yet. To check the download yourself, compare
   `shasum -a 256` of the zip with the `.sha256` file on the
