@@ -2,8 +2,8 @@
 # (tangnatta/LiteNotch, .github/workflows/release.yml) rewrites `version` and `sha256` for every
 # tagged release, so edit the rest by hand and leave those two to CI.
 cask "litenotch@beta" do
-  version "0.2.8-beta"
-  sha256 "2d338f0be234b4d5f42a36bee4ac476b9e93e404d52e8257a53320d43b7aee9b"
+  version "0.2.9-beta"
+  sha256 "e0c0817d187f9b8e2b12b80938fab3f20de96b5f3f6e8be62bc38f2cecd07152"
 
   url "https://github.com/tangnatta/LiteNotch/releases/download/v#{version}/LiteNotch-#{version}-arm64.zip"
   name "LiteNotch (beta)"
